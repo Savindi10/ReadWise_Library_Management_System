@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #333;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .message {
+            background-color: #e0ffe0;
+            border: 1px solid #90ee90;
+            padding: 10px;
+            margin: 1rem 0;
+            color: green;
+            border-radius: 5px;
+        }
+        a.button-link {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 10px 5px 0 0;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a.button-link:hover {
+            background-color: #0056b3;
+        }
+        form {
+            margin: 1rem 0;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            padding: 8px 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    
+        /* Updated table styles start here */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            margin-top: 1rem;
+        }
+        th {
+           background-color: hwb(174 0% 0%);
+           color: white;
+           border: 1px solid #ddd;
+           padding: 12px;
+           text-align: left;
+}
+    
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle; /* Align cell content in the middle */
+            height: 35px;            /* Ensures rows have equal height */
+        }
+    
+        /* Inline form inside table cells */
+        td form {
+            display: inline;  /* Prevents row height from increasing */
+        }
+    
+        /* Optional: Make the borrow button smaller */
+        td input[type="submit"] {
+            padding: 6px 10px;
+            font-size: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        td input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <h2>Welcome, Student!</h2>
+        <a href="/logout" class="button-link">Logout</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="message">
+            <ul>
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="/student">
+        <input type="text" name="search" placeholder="Search books" value="{{ search }}">
+        <input type="submit" value="Search">
+    </form>
+
+    <h3>Books:</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.status }}</td>
+            <td>
+                {% if book.status != 'borrowed' %}
+                <form action="/borrow/{{ book.id }}" method="POST">
+                    <input type="submit" value="Borrow">
+                </form>
+                {% else %}
+                <span class="unavailable">Unavailable</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+
+    <a href="{{ url_for('my_borrowed_books') }}" class="button-link">📚 View My Borrowed Books</a>
+    <a href="{{ url_for('borrow_history') }}" class="button-link">📈 View My Borrow History</a>
+</body>
+</html>

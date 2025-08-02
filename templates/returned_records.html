@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Returned Books</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: hwb(174 0% 0%);
+        }
+    </style>
+</head>
+<body>
+    <h1>Returned Books History</h1>
+
+    {% if returned_books %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Student Email</th>
+                    <th>Borrow Date</th>
+                    <th>Return Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in returned_books %}
+                    <tr>
+                        <td>{{ row.title }}</td>
+                        <td>{{ row.student_email }}</td>
+                        <td>{{ row.borrow_date }}</td>
+                        <td>{{ row.return_date }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No returned records found.</p>
+    {% endif %}
+</body>
+</html>

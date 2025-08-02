@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <head>
+      <title>Login</title>
+       <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">         
+</head>
+
+<body>
+
+  
+    <div class="login-container">
+        <!-- Site name as brand title -->
+        <div class="brand-title">📚 ReadWise</div>   
+
+      <h2>Login</h2>
+  
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+  
+      <form method="POST" action="/login">
+          <label>Email:</label>
+          <input type="text" name="email" required>
+  
+          <label>Password:</label>
+          <input type="password" name="password" required>
+  
+          <input type="submit" value="Login">
+      </form>
+  
+      <p>Don't have an account yet? <a href="/register">Register here</a></p>
+    </div>
+</body>
+</html>
